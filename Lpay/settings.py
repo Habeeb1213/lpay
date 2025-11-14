@@ -29,7 +29,8 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
 # ALLOWED_HOSTS = [os.getenv('ALLOWED_HOST')]
-ALLOWED_HOSTS = ['lpay.onrender.com']
+# ALLOWED_HOSTS = ['lpay.onrender.com']
+ALLOWED_HOSTS = []
 
 # Application definition
 
@@ -82,7 +83,7 @@ WSGI_APPLICATION = 'Lpay.wsgi.application'
 DATABASES = {
     'default': dj_database_url.config(
         # Replace this value with your local database's connection string.
-        default=os.getenv('INTERNAL_DATABASE_URL'),
+        default=os.getenv('EXTERNAL_DATABASE_URL'),
         conn_max_age=600
     )
 }
