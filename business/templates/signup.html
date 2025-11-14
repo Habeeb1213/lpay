@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>Sign Up</title>
+  </head>
+  <body>
+    <body>
+      <div class="container">
+        <div class="form-box">
+          <h2>Sign Up</h2>
+
+          {%if error%}
+          <p style="color:red; margin-bottom: 20px;">{{error}}</p>
+          {%endif%}
+
+           {%if error%}
+          <p style="color:rgb(3, 181, 3); margin-bottom: 20px;">{{success}}</p>
+          {%endif%}
+
+          <form method="post" action>
+            {% csrf_token %}
+            <div class="input-group">
+              <input type="email" name="email" required>
+              <label>Email</label>
+            </div>
+            <div class="input-group">
+              <input type="password" name="password1" required minlength="8">
+              <label>Password</label>
+            </div>
+            <div class="input-group">
+              <input type="password" name="password2" required minlength="8">
+              <label>Confirm Password</label>
+            </div>
+            <button type="submit" class="btn">Sign Up</button>
+            <p>Already have an account? <a href="{% url 'home'%}">Login</a></p>
+          </form>
+        </div>
+      </div>
+    </body>
+  </html>

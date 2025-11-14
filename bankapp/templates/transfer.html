@@ -1,0 +1,59 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+{% if not transfer_successful %}
+<div class="container">
+    {% if error_message %}
+        <p> {{ error_message }} </p>
+    {% endif %}
+    <h3>Make a Transfer</h3>
+    {% if not confirmed_account %}
+        <form method="get">
+            <p>Confirm reciever account number before Making a Transfer</p>
+            <div class="column">
+                <input name="confirm-account" hidden value='yes'>
+                <label>Recipient Account number:</label>
+                <input type="text" name="recipient-account-number" required>
+            </div>
+            <button type="submit">Confirm account number</button>
+        </form>
+    {% endif %}
+
+    {%  if confirmed_account %}
+        <form method="POST">
+            {% csrf_token %}
+            <div>
+                <h4>Balance : ₦{{ balance }} </h4>
+            </div>
+            <div>
+                <p>username : {{ reciever.user.username }}</p>
+                <p> account number : {{ reciever.account_number }}</p>
+                <input type="text" name="recipient-account-number" readonly required value="{{ reciever.account_number }}" hidden>
+            </div>
+
+            
+
+            <div class="column">
+                <label>Amount (₦):</label>
+                <input type="number" name="amount" max="{{ balance }}" required>
+            </div>
+
+            <div class="column">
+                <label>Enter PIN:</label>
+                <input type="password" name="pin" required>
+            </div>
+
+            <button type="submit">Send Money</button>
+        </form>
+    {% endif %}
+</div>
+
+{% else %}
+
+<div class="container">
+    <p style="color: green;"> {{ success_message }} </p>
+</div>
+
+{% endif %}
+{% endblock %}
